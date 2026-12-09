@@ -5,174 +5,203 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AYAN EMPIRE</title>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#080d1b;
- color:white;
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
 }
-header{
- background:#111a30;
- padding:20px;
- text-align:center;
- font-size:25px;
- font-weight:bold;
- color:#36c5ff;
+
+body {
+  background: #080b14;
+  color: white;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
 }
-.container{
- max-width:420px;
- margin:35px auto;
- padding:20px;
+
+.box {
+  background: #151b2b;
+  width: 100%;
+  max-width: 380px;
+  padding: 30px 22px;
+  border-radius: 15px;
+  text-align: center;
 }
-.box{
- background:#121d35;
- padding:25px;
- border-radius:15px;
- box-shadow:0 5px 25px #0005;
+
+h1 {
+  color: #42a5ff;
+  margin-bottom: 10px;
 }
-h2{text-align:center}
-input{
- width:100%;
- padding:14px;
- margin:10px 0;
- border:1px solid #334766;
- border-radius:8px;
- background:#080d1b;
- color:white;
+
+p {
+  color: #b8c1d1;
+  margin-bottom: 20px;
 }
-button{
- width:100%;
- padding:14px;
- margin-top:12px;
- background:#168cff;
- color:white;
- border:0;
- border-radius:8px;
- font-size:16px;
- cursor:pointer;
+
+input {
+  width: 100%;
+  padding: 14px;
+  margin: 9px 0;
+  border: 1px solid #35415b;
+  border-radius: 8px;
+  background: #0c1220;
+  color: white;
+  font-size: 15px;
 }
-.switch{
- text-align:center;
- margin-top:18px;
- color:#36c5ff;
- cursor:pointer;
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 12px;
+  border: none;
+  border-radius: 8px;
+  background: #168cff;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
 }
-#dashboard{display:none}
-.card{
- background:#1b2a49;
- padding:18px;
- margin:12px 0;
- border-radius:10px;
+
+.secondary {
+  background: #26334b;
 }
-.logout{background:#e34b55}
-footer{
- text-align:center;
- color:#8290aa;
- padding:25px;
+
+#message {
+  margin-top: 18px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+#dashboard {
+  display: none;
 }
 </style>
 </head>
 
 <body>
 
-<header>👑 AYAN EMPIRE</header>
+<div class="box" id="authBox">
+  <h1>AYAN EMPIRE</h1>
+  <p>Welcome to our platform</p>
 
-<div class="container">
+  <input id="email" type="email" placeholder="Enter your email">
+  <input id="password" type="password" placeholder="Enter your password">
 
-<div class="box" id="auth">
-<h2 id="title">Welcome Back</h2>
+  <button onclick="signUp()">Create Account</button>
+  <button class="secondary" onclick="login()">Login</button>
 
-<input id="name" placeholder="Your Name" style="display:none">
-<input id="email" type="email" placeholder="Email Address">
-<input id="password" type="password" placeholder="Password">
-
-<button onclick="login()">Login</button>
-
-<div class="switch" onclick="toggle()">Create New Account / Sign Up</div>
+  <div id="message"></div>
 </div>
 
 <div class="box" id="dashboard">
-<h2>Welcome to AYAN EMPIRE</h2>
-<p>Your User Dashboard</p>
-
-<div class="card">
-<h3>👤 My Profile</h3>
-<p id="userEmail"></p>
+  <h1>AYAN EMPIRE</h1>
+  <p>Login successful!</p>
+  <p id="userEmail"></p>
+  <button onclick="logout()">Logout</button>
 </div>
-
-<div class="card">
-<h3>📦 My Orders</h3>
-<p>No orders yet.</p>
-</div>
-
-<div class="card">
-<h3>💰 Wallet</h3>
-<p>₹0.00</p>
-</div>
-
-<div class="card">
-<h3>🎨 Our Services</h3>
-<p>Content Creation</p>
-<p>Graphic Designing</p>
-<p>Video Editing</p>
-<p>Social Media Analytics</p>
-</div>
-
-<button class="logout" onclick="logout()">Logout</button>
-</div>
-
-</div>
-
-<footer>© 2026 AYAN EMPIRE | All Rights Reserved</footer>
 
 <script>
-let signup=false;
+const SUPABASE_URL = "https://uzarleutokwjjzuvfodi.supabase.co";
+const SUPABASE_KEY = "sb_publishable_8aJKF8sG6-VIZPnz01eWmQ_bZODtg-M";
 
-function toggle(){
- signup=!signup;
- document.getElementById("title").innerText=
- signup?"Create Account":"Welcome Back";
+const client = supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
 
- document.getElementById("name").style.display=
- signup?"block":"none";
+const message = document.getElementById("message");
 
- document.querySelector("#auth button").innerText=
- signup?"Sign Up":"Login";
-
- document.querySelector(".switch").innerText=
- signup?"Already have an account? Login":
- "Create New Account / Sign Up";
+function showMessage(text) {
+  message.textContent = text;
 }
 
-function login(){
- let email=document.getElementById("email").value;
- let password=document.getElementById("password").value;
+async function signUp() {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
 
- if(!email || !password){
-  alert("Please enter your email and password");
-  return;
- }
+  if (!email || !password) {
+    showMessage("Please enter email and password.");
+    return;
+  }
 
- if(signup && !document.getElementById("name").value){
-  alert("Please enter your name");
-  return;
- }
+  if (password.length < 6) {
+    showMessage("Password must be at least 6 characters.");
+    return;
+  }
 
- document.getElementById("userEmail").innerText=email;
- document.getElementById("auth").style.display="none";
- document.getElementById("dashboard").style.display="block";
+  showMessage("Creating your account...");
 
- alert("Demo dashboard opened!");
+  const { data, error } = await client.auth.signUp({
+    email: email,
+    password: password,
+    options: {
+      emailRedirectTo: window.location.origin
+    }
+  });
+
+  if (error) {
+    showMessage(error.message);
+    return;
+  }
+
+  if (data.session) {
+    showDashboard(data.user);
+  } else {
+    showMessage("Account created! Please check your email to verify it.");
+  }
 }
 
-function logout(){
- document.getElementById("dashboard").style.display="none";
- document.getElementById("auth").style.display="block";
- document.getElementById("email").value="";
- document.getElementById("password").value="";
+async function login() {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  if (!email || !password) {
+    showMessage("Please enter email and password.");
+    return;
+  }
+
+  showMessage("Logging in...");
+
+  const { data, error } = await client.auth.signInWithPassword({
+    email: email,
+    password: password
+  });
+
+  if (error) {
+    showMessage(error.message);
+    return;
+  }
+
+  showDashboard(data.user);
 }
+
+function showDashboard(user) {
+  document.getElementById("authBox").style.display = "none";
+  document.getElementById("dashboard").style.display = "block";
+  document.getElementById("userEmail").textContent = user.email;
+}
+
+async function logout() {
+  await client.auth.signOut();
+  document.getElementById("dashboard").style.display = "none";
+  document.getElementById("authBox").style.display = "block";
+  showMessage("You have logged out.");
+}
+
+async function checkSession() {
+  const { data } = await client.auth.getSession();
+
+  if (data.session) {
+    showDashboard(data.session.user);
+  }
+}
+
+checkSession();
 </script>
 
 </body>

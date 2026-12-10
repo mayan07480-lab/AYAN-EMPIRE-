@@ -97,18 +97,32 @@ button {
 
   <div id="message"></div>
 </div>
-
 <div class="box" id="dashboard">
   <h1>AYAN EMPIRE</h1>
   <h2>Welcome to your Dashboard!</h2>
 
   <p id="userEmail"></p>
 
+  <button onclick="showServices()">Services</button>
   <button>My Profile</button>
-  <button>Services</button>
   <button>My Orders</button>
   <button>Contact Us</button>
   <button onclick="logout()">Logout</button>
+</div>
+
+<div class="box" id="services" style="display:none;">
+  <h1>Our Services</h1>
+
+  <p>Choose a service</p>
+
+  <button>Instagram Profile Design</button>
+  <button>Instagram Content Creation</button>
+  <button>Instagram Reels Editing</button>
+  <button>YouTube Thumbnail Design</button>
+  <button>YouTube Video Editing</button>
+  <button>Social Media Strategy</button>
+
+  <button onclick="backToDashboard()">Back to Dashboard</button>
 </div>
 
 <script>
@@ -198,7 +212,15 @@ async function logout() {
   document.getElementById("authBox").style.display = "block";
   showMessage("You have logged out.");
 }
+function showServices() {
+  document.getElementById("dashboard").style.display = "none";
+  document.getElementById("services").style.display = "block";
+}
 
+function backToDashboard() {
+  document.getElementById("services").style.display = "none";
+  document.getElementById("dashboard").style.display = "block";
+}
 async function checkSession() {
   const { data } = await client.auth.getSession();
 

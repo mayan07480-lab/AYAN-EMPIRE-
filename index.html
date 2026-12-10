@@ -28,7 +28,7 @@ body {
 .box {
   background: #151b2b;
   width: 100%;
-  max-width: 380px;
+  max-width: 420px;
   padding: 30px 22px;
   border-radius: 15px;
   text-align: center;
@@ -36,7 +36,12 @@ body {
 
 h1 {
   color: #42a5ff;
-  margin-bottom: 10px;
+  margin-bottom: 15px;
+}
+
+h2 {
+  margin: 20px 0 10px;
+  font-size: 20px;
 }
 
 p {
@@ -63,12 +68,38 @@ button {
   border-radius: 8px;
   background: #168cff;
   color: white;
-  font-size: 16px;
+  font-size: 15px;
   font-weight: bold;
+  cursor: pointer;
+}
+
+button:active {
+  opacity: 0.8;
 }
 
 .secondary {
   background: #26334b;
+}
+
+.service-card {
+  background: #0c1220;
+  border: 1px solid #35415b;
+  padding: 15px;
+  margin-top: 12px;
+  border-radius: 10px;
+  text-align: left;
+}
+
+.service-card h3 {
+  color: #42a5ff;
+  font-size: 16px;
+  margin-bottom: 7px;
+}
+
+.service-card p {
+  font-size: 13px;
+  margin-bottom: 0;
+  line-height: 1.5;
 }
 
 #message {
@@ -77,7 +108,8 @@ button {
   line-height: 1.5;
 }
 
-#dashboard {
+#dashboard,
+#services {
   display: none;
 }
 </style>
@@ -85,49 +117,166 @@ button {
 
 <body>
 
+<!-- LOGIN AND SIGNUP -->
+
 <div class="box" id="authBox">
+
   <h1>AYAN EMPIRE</h1>
   <p>Welcome to our platform</p>
 
-  <input id="email" type="email" placeholder="Enter your email">
-  <input id="password" type="password" placeholder="Enter your password">
+  <input id="email" type="email"
+  placeholder="Enter your email">
+
+  <input id="password" type="password"
+  placeholder="Enter your password">
 
   <button onclick="signUp()">Create Account</button>
+
   <button class="secondary" onclick="login()">Login</button>
 
   <div id="message"></div>
+
 </div>
+
+
+<!-- DASHBOARD -->
+
 <div class="box" id="dashboard">
+
   <h1>AYAN EMPIRE</h1>
+
   <h2>Welcome to your Dashboard!</h2>
 
   <p id="userEmail"></p>
 
   <button onclick="showServices()">Services</button>
-  <button>My Profile</button>
-  <button>My Orders</button>
-  <button>Contact Us</button>
-  <button onclick="logout()">Logout</button>
+
+  <button onclick="showMessage('Profile section coming soon!')">
+    My Profile
+  </button>
+
+  <button onclick="showMessage('Orders section coming soon!')">
+    My Orders
+  </button>
+
+  <button onclick="showMessage('Contact section coming soon!')">
+    Contact Us
+  </button>
+
+  <button class="secondary" onclick="logout()">
+    Logout
+  </button>
+
+  <div id="dashboardMessage"></div>
+
 </div>
 
-<div class="box" id="services" style="display:none;">
-  <h1>Our Services</h1>
 
-  <p>Choose a service</p>
+<!-- SERVICES PAGE -->
 
-  <button>Instagram Profile Design</button>
-  <button>Instagram Content Creation</button>
-  <button>Instagram Reels Editing</button>
-  <button>YouTube Thumbnail Design</button>
-  <button>YouTube Video Editing</button>
-  <button>Social Media Strategy</button>
+<div class="box" id="services">
 
-  <button onclick="backToDashboard()">Back to Dashboard</button>
+  <h1>OUR SERVICES</h1>
+
+  <p>Explore our services</p>
+
+
+  <!-- INSTAGRAM -->
+
+  <h2>Instagram Services</h2>
+
+  <div class="service-card">
+    <h3>Instagram Followers</h3>
+    <p>Organic audience growth and profile discovery.</p>
+  </div>
+
+  <div class="service-card">
+    <h3>Instagram Likes</h3>
+    <p>Genuine engagement strategies for your posts.</p>
+  </div>
+
+  <div class="service-card">
+    <h3>Instagram Views</h3>
+    <p>Content reach and reel discovery guidance.</p>
+  </div>
+
+  <div class="service-card">
+    <h3>Instagram Channel Members</h3>
+    <p>Voluntary channel joining and audience growth.</p>
+  </div>
+
+  <div class="service-card">
+    <h3>Instagram Profile Design</h3>
+    <p>Professional profile setup and design.</p>
+  </div>
+
+  <div class="service-card">
+    <h3>Instagram Reels Editing</h3>
+    <p>Creative video editing for Instagram Reels.</p>
+  </div>
+
+
+  <!-- YOUTUBE -->
+
+  <h2>YouTube Services</h2>
+
+  <div class="service-card">
+    <h3>YouTube Subscribers</h3>
+    <p>Organic channel growth strategies.</p>
+  </div>
+
+  <div class="service-card">
+    <h3>YouTube Views</h3>
+    <p>Video discovery and content reach guidance.</p>
+  </div>
+
+  <div class="service-card">
+    <h3>YouTube Thumbnail Design</h3>
+    <p>Attractive and professional thumbnails.</p>
+  </div>
+
+  <div class="service-card">
+    <h3>YouTube Video Editing</h3>
+    <p>Professional video editing services.</p>
+  </div>
+
+
+  <!-- TELEGRAM -->
+
+  <h2>Telegram Services</h2>
+
+  <div class="service-card">
+    <h3>Telegram Members</h3>
+    <p>Voluntary community joining and growth.</p>
+  </div>
+
+
+  <!-- SNAPCHAT -->
+
+  <h2>Snapchat Services</h2>
+
+  <div class="service-card">
+    <h3>Snapchat Score Growth</h3>
+    <p>Guidance on official Snapchat activities.</p>
+  </div>
+
+
+  <button onclick="backToDashboard()">
+    Back to Dashboard
+  </button>
+
 </div>
+
 
 <script>
-const SUPABASE_URL = "https://uzarleutokwjjzuvfodi.supabase.co";
-const SUPABASE_KEY = "sb_publishable_8aJKF8sG6-VIZPnz01eWmQ_bZODtg-M";
+
+// SUPABASE CONFIGURATION
+
+const SUPABASE_URL =
+"https://uzarleutokwjjzuvfodi.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_8aJKF8sG6-VIZPnz01eWmQ_bZODtg-M";
 
 const client = supabase.createClient(
   SUPABASE_URL,
@@ -140,9 +289,16 @@ function showMessage(text) {
   message.textContent = text;
 }
 
+
+// SIGNUP
+
 async function signUp() {
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
+
+  const email =
+  document.getElementById("email").value.trim();
+
+  const password =
+  document.getElementById("password").value;
 
   if (!email || !password) {
     showMessage("Please enter email and password.");
@@ -172,13 +328,22 @@ async function signUp() {
   if (data.session) {
     showDashboard(data.user);
   } else {
-    showMessage("Account created! Please check your email to verify it.");
+    showMessage(
+      "Account created! Please check your email to verify it."
+    );
   }
 }
 
+
+// LOGIN
+
 async function login() {
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
+
+  const email =
+  document.getElementById("email").value.trim();
+
+  const password =
+  document.getElementById("password").value;
 
   if (!email || !password) {
     showMessage("Please enter email and password.");
@@ -187,7 +352,8 @@ async function login() {
 
   showMessage("Logging in...");
 
-  const { data, error } = await client.auth.signInWithPassword({
+  const { data, error } =
+  await client.auth.signInWithPassword({
     email: email,
     password: password
   });
@@ -200,28 +366,61 @@ async function login() {
   showDashboard(data.user);
 }
 
+
+// SHOW DASHBOARD
+
 function showDashboard(user) {
+
   document.getElementById("authBox").style.display = "none";
+
+  document.getElementById("services").style.display = "none";
+
   document.getElementById("dashboard").style.display = "block";
+
   document.getElementById("userEmail").textContent = user.email;
 }
 
-async function logout() {
-  await client.auth.signOut();
-  document.getElementById("dashboard").style.display = "none";
-  document.getElementById("authBox").style.display = "block";
-  showMessage("You have logged out.");
-}
+
+// SHOW SERVICES
+
 function showServices() {
+
   document.getElementById("dashboard").style.display = "none";
+
   document.getElementById("services").style.display = "block";
 }
 
+
+// BACK TO DASHBOARD
+
 function backToDashboard() {
+
   document.getElementById("services").style.display = "none";
+
   document.getElementById("dashboard").style.display = "block";
 }
+
+
+// LOGOUT
+
+async function logout() {
+
+  await client.auth.signOut();
+
+  document.getElementById("dashboard").style.display = "none";
+
+  document.getElementById("services").style.display = "none";
+
+  document.getElementById("authBox").style.display = "block";
+
+  showMessage("You have logged out.");
+}
+
+
+// CHECK LOGIN SESSION
+
 async function checkSession() {
+
   const { data } = await client.auth.getSession();
 
   if (data.session) {
@@ -230,7 +429,8 @@ async function checkSession() {
 }
 
 checkSession();
+
 </script>
 
 </body>
-</html>
+                   </html>

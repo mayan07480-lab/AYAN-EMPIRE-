@@ -452,8 +452,12 @@ function openChatbot() {
 
   input.value = "";
 }
-</script>
-<div id="chatWindow" style="display:none; padding:20px; background:#222; color:white; border-radius:12px;">
+  </script>
+  </script>
+  <div id="chatWindow" style="display:none; position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); width:85%; max-width:400px; padding:20px; background:#222; color:white; border-radius:15px; z-index:9999; box-shadow:0 0 20px #000;">
+  <h2>ELITE AI 🤖</h2>
+  <p>Welcome to AYAN EMPIRE! How can I help you?</p>
+  <input type="text" id="userMessage" placeholder="Type your message..." style="width:90%; padding:10px;">
   <h2>ELITE AI 🤖</h2>
   <p>Welcome to AYAN EMPIRE! How can I help you?</p>
   <input type="text" id="userMessage" placeholder="Type your message..." style="width:90%; padding:10px;">

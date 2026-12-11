@@ -432,10 +432,35 @@ checkSession();
 function openChatbot() {
   document.getElementById("chatWindow").style.display = "block";
   }
+  function sendMessage() {
+  const input = document.getElementById("userMessage");
+  const reply = document.getElementById("chatReply");
+  const message = input.value.trim().toLowerCase();
+
+  if (!message) {
+    reply.innerHTML = "Please type a message!";
+    return;
+  }
+
+  if (message.includes("hello") || message.includes("hi") || message.includes("namaste")) {
+    reply.innerHTML = "ELITE AI: Hello! Welcome to AYAN EMPIRE. How can I help you?";
+  } else if (message.includes("price")) {
+    reply.innerHTML = "ELITE AI: Please check our Services page for service details.";
+  } else {
+    reply.innerHTML = "ELITE AI: Thanks for your message! How can I help you?";
+  }
+
+  input.value = "";
+}
 </script>
 <div id="chatWindow" style="display:none; padding:20px; background:#222; color:white; border-radius:12px;">
   <h2>ELITE AI 🤖</h2>
   <p>Welcome to AYAN EMPIRE! How can I help you?</p>
+  <input type="text" id="userMessage" placeholder="Type your message..." style="width:90%; padding:10px;">
+
+<button onclick="sendMessage()">Send</button>
+
+<div id="chatReply"></div>
   <button onclick="document.getElementById('chatWindow').style.display='none'">Close</button>
 </div>
 </body>

@@ -430,9 +430,13 @@ async function checkSession() {
 
 checkSession();
 function openChatbot() {
-  alert("Welcome to ELITE AI! How can I help you?");
+  document.getElementById("chatWindow").style.display = "block";
   }
 </script>
-
+<div id="chatWindow" style="display:none; padding:20px; background:#222; color:white; border-radius:12px;">
+  <h2>ELITE AI 🤖</h2>
+  <p>Welcome to AYAN EMPIRE! How can I help you?</p>
+  <button onclick="document.getElementById('chatWindow').style.display='none'">Close</button>
+</div>
 </body>
                    </html>
